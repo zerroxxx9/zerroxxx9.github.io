@@ -137,6 +137,76 @@
 <div class="row">
 	<div class="col-md-8">
 		<h3 class="title">
+			<a href="/2026/08/12/2026-08-12-nmap-opsec/" title="A guide on nmap opsec from a redteam mindset.">RedTeam guide for nmap opsec</a>
+		</h3>
+		</div>
+	<div class="col-md-4">
+		<div class="date">post @ 2026-08-12  </div>
+		</div>
+	</div>
+	
+
+
+			<div class="entry">
+  <div class="row">
+	
+	
+		<p>Nmap is loud by default. Every technique below exists to reduce the signal you generate - in volume, in pattern, and in attribution - while still getting the recon you need. This post walks through the opsec stack from “don’t scan at all if you don’t have to” down to packet-level fingerprint evasion.</p>
+<hr>
+<h2 id="1-Minimize-Active-Scanning"><a href="#1-Minimize-Active-Scanning" class="headerlink" title="1. Minimize Active Scanning"></a>1. Minimize Active Scanning</h2><p>The best scan is the one you don’t run.</p>
+<ul>
+<li><strong>Passive recon first</strong> - pull as much as possible before touching the target:<ul>
+<li>Shodan, Censys - pre-indexed port&#x2F;service data</li>
+<li>crt.sh - certificate transparency logs (subdomains, infra hints)</li>
+<li>DNSDumpster - historical DNS records</li>
+<li>BGP.he.net - ASN&#x2F;netblock mapping</li>
+</ul>
+</li>
+<li><strong>Resolve scope without noise</strong><ul>
+<li><code>nslookup domain.com</code> - only scan the resolved target IP, not the whole domain surface</li>
+<li>Use a non-default, non-org DNS resolver for lookups (e.g. <code>nslookup @1.1.1.1</code>) so you’re not leaking recon intent to the target’s own authoritative DNS logs</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="2-Timing-Rate-Control"><a href="#2-Timing-Rate-Control" class="headerlink" title="2. Timing &amp; Rate Control"></a>2. Timing &amp; Rate Control</h2><p>Fast scans trip thresholds. Slow, jittered scans look like background noise.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-T1</code> &#x2F; <code>-T2</code> &#x2F; <code>-T3</code></td>
+<td>Slow-and-steady timing templates - avoid <code>-T4</code>&#x2F;<code>-T5</code> for anything stealth-relevant</td>
+</tr>
+<tr>
+<td><code>--scan-delay 10s</code></td>
+<td>Fixed delay between probes</td>
+</tr>
+<tr>
+<td><code>--max-rate</code> &#x2F; <code>--min-rate</code></td>
+<td>Cap or randomize packet rate</td>
+</tr>
+<tr>
+<td>Jittered delay</td>
+<td>Don’t use a single static <code>--scan-delay</code> - vary it between a min&#x2F;max range. A perfectly even delay is itself a fingerprint</td>
+</tr>
+</tbody></table>
+<p><strong>Probe one port at a time</strong> where possible - sequential single-port sweeps look more like normal traffic than a broad parallel sweep.</p>
+	
+	</div>
+  <a type="button" href="/2026/08/12/2026-08-12-nmap-opsec/#more" class="btn btn-default more">Read More</a>
+</div>
+
+		
+			
+	
+	<!-- display as entry -->
+<div class="row">
+	<div class="col-md-8">
+		<h3 class="title">
 			<a href="/2026/07/16/2026-07-16-reversing/" title="A documentation of my early steps learning to reverse engineer">HackTheBox - Cyberpsychosis (Easy)</a>
 		</h3>
 		</div>
@@ -530,35 +600,6 @@
 </div>
 
 		
-			
-	
-	<!-- display as entry -->
-<div class="row">
-	<div class="col-md-8">
-		<h3 class="title">
-			<a href="/2026/05/01/2026-05-01-welcome-portswigger/" title="A starter post for PortSwigger Academy notes and web security practice.">Welcome to PortSwigger Notes</a>
-		</h3>
-		</div>
-	<div class="col-md-4">
-		<div class="date">post @ 2026-05-01  </div>
-		</div>
-	</div>
-	
-
-
-			<div class="entry">
-  <div class="row">
-	
-	
-		<p>This category is for my <strong>PortSwigger</strong> Academy notes, lab references, and web security learning.</p>
-<p>Future posts here can include lab summaries, exploitation notes, and useful techniques.</p>
-
-	
-	</div>
-  <a type="button" href="/2026/05/01/2026-05-01-welcome-portswigger/#more" class="btn btn-default more">Read More</a>
-</div>
-
-		
 
 		</div>
 
@@ -614,7 +655,7 @@
 		
 			<li><a href="/categories/portswigger/">portswigger<span>1</span></a></li>
 		
-			<li><a href="/categories/security/">security<span>8</span></a></li>
+			<li><a href="/categories/security/">security<span>9</span></a></li>
 		
 			<li><a href="/categories/tryhackme/">tryhackme<span>2</span></a></li>
 		
@@ -629,48 +670,48 @@
 		<h4>Tag Cloud</h4>
 		<ul class="tag_box inline list-unstyled">		
 		
-			<li><a href="/tags/labs/">labs<span>1</span></a></li>
-		
-			<li><a href="/tags/spyware/">spyware<span>1</span></a></li>
-		
-			<li><a href="/tags/architecture/">architecture<span>1</span></a></li>
-		
 			<li><a href="/tags/mvt/">mvt<span>1</span></a></li>
-		
-			<li><a href="/tags/dns/">dns<span>1</span></a></li>
-		
-			<li><a href="/tags/email/">email<span>1</span></a></li>
-		
-			<li><a href="/tags/guide/">guide<span>3</span></a></li>
-		
-			<li><a href="/tags/reversing/">reversing<span>1</span></a></li>
-		
-			<li><a href="/tags/ios/">ios<span>1</span></a></li>
-		
-			<li><a href="/tags/hardware/">hardware<span>1</span></a></li>
 		
 			<li><a href="/tags/project/">project<span>1</span></a></li>
 		
+			<li><a href="/tags/email/">email<span>1</span></a></li>
+		
 			<li><a href="/tags/web-security/">web-security<span>3</span></a></li>
-		
-			<li><a href="/tags/aws/">aws<span>2</span></a></li>
-		
-			<li><a href="/tags/cloudgoat/">cloudgoat<span>2</span></a></li>
-		
-			<li><a href="/tags/security/">security<span>7</span></a></li>
-		
-			<li><a href="/tags/walkthrough/">walkthrough<span>1</span></a></li>
-		
-			<li><a href="/tags/hackthebox/">hackthebox<span>7</span></a></li>
-		
-			<li><a href="/tags/IaC/">IaC<span>1</span></a></li>
 		
 			<li><a href="/tags/tryhackme/">tryhackme<span>2</span></a></li>
 		
+			<li><a href="/tags/hardware/">hardware<span>1</span></a></li>
+		
+			<li><a href="/tags/guide/">guide<span>3</span></a></li>
+		
+			<li><a href="/tags/walkthrough/">walkthrough<span>1</span></a></li>
+		
+			<li><a href="/tags/spyware/">spyware<span>1</span></a></li>
+		
 			<li><a href="/tags/phishing/">phishing<span>2</span></a></li>
 		
+			<li><a href="/tags/aws/">aws<span>2</span></a></li>
 		
-		   <li><a href="/tags">...<span>23</span></a></li>
+			<li><a href="/tags/architecture/">architecture<span>1</span></a></li>
+		
+			<li><a href="/tags/opsec/">opsec<span>2</span></a></li>
+		
+			<li><a href="/tags/cloudgoat/">cloudgoat<span>2</span></a></li>
+		
+			<li><a href="/tags/reversing/">reversing<span>1</span></a></li>
+		
+			<li><a href="/tags/security/">security<span>8</span></a></li>
+		
+			<li><a href="/tags/forensics/">forensics<span>1</span></a></li>
+		
+			<li><a href="/tags/ctf/">ctf<span>1</span></a></li>
+		
+			<li><a href="/tags/dns/">dns<span>1</span></a></li>
+		
+			<li><a href="/tags/IaC/">IaC<span>1</span></a></li>
+		
+		
+		   <li><a href="/tags">...<span>24</span></a></li>
 		 
 		</ul>
 	</div>
@@ -681,6 +722,10 @@
 <div class="widget">
   <h4>Recent Posts</h4>
   <ul class="entry list-unstyled">
+    
+      <li>
+        <a href="/2026/12/25/2026-12-25-How-to-hack/"  title="A collection of cyber security games I&#39;ve tried, be it CTF themed or more of a learning path." ><i class="fa fa-file-o"></i>Resources for learning Cybe...</a>
+      </li>
     
       <li>
         <a href="/2026/10/27/2026-10-27-spot-the-sink/"  title="How I built a Wordle-style daily game for secure code review that grades fixes with hidden tests running in the player&#39;s browser, on Cloudflare&#39;s free plan." ><i class="fa fa-file-o"></i>Spot the Sink: A Daily Secu...</a>
@@ -696,10 +741,6 @@
     
       <li>
         <a href="/2026/10/03/2026-10-03-email-security/"  title="How email authentication and encryption work: SMTP, SPF, DKIM, DMARC, ARC, MTA-STS, DANE, S/MIME and PGP, including header analysis and practical commands." ><i class="fa fa-file-o"></i>Email Security: SPF, DKIM, ...</a>
-      </li>
-    
-      <li>
-        <a href="/2026/09/18/2026-09-18-ec2-ssrf/"  title="Writeup for CloudGoat&#39;s EC2 SSRF scenario." ><i class="fa fa-file-o"></i>CloudGoat - EC2 SSRF</a>
       </li>
     
   </ul>
